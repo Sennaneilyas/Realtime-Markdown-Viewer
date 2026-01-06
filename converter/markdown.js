@@ -1,18 +1,21 @@
- var parseHeadline = function(str) {
-   var headlineRegExp =  /^(\#{1,6})([^\#\n]+)$/m;
-   var stra = [];
-   while ((stra = headlineRegExp.exec(str)) !== null) {
-     count = stra[1].length;
-     str = str.replace(stra[0], '<h' + count + '>' + stra[2] + '</h' + count + '>' + '\n');
-   }
-   return str;
- }
+const parseHeadline = function(str) {
+  const headlineRegExp = /^(\#{1,6})\s*(.+)$/gm;
+  return str.replace(headlineRegExp, (match, hashes, content) => {
+    const level = hashes.length;
+    return `<h${level}>${content.trim()}</h${level}>`;
+  });
+};
 
-var markdown = {
-  parse: function (str, strict) {
-    'use strict';
-    str = parseHeadline(str);
-    return str;
+const parseHorizontaleLine = function(str) {
+  const horizontalRegExp = /^(?:[\*\-]\s*){3,}$/gm;
+  return str.replace(horizontalRegExp, '\n<hr/>\n');
+};
+
+const markdown = {
+  parse: function (str) {
+    let result = parseHeadline(str);
+    result = parseHorizontaleLine(result);
+    return result;
   }
 };
 
