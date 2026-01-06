@@ -1,9 +1,14 @@
 const parseHeadline = function(str) {
-  const headlineRegExp = /^(\#{1,6})\s*(.+)$/gm;
+  const headlineRegExp = /^(\#{1,6})(.*)$/gm;
   return str.replace(headlineRegExp, (match, hashes, content) => {
     const level = hashes.length;
-    return `<h${level}>${content.trim()}</h${level}>`;
+    return `<h${level}>${content}</h${level}>`;
   });
+};
+
+const parseBold = function(str) {
+  const boldRegExp = /(\*\*|__)(.*?)\1/g;
+  return str.replace(boldRegExp, '<strong>$2</strong>');
 };
 
 const parseHorizontaleLine = function(str) {
@@ -14,6 +19,7 @@ const parseHorizontaleLine = function(str) {
 const markdown = {
   parse: function (str) {
     let result = parseHeadline(str);
+    result = parseBold(result);
     result = parseHorizontaleLine(result);
     return result;
   }
