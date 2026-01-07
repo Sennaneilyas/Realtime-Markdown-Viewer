@@ -21,12 +21,22 @@ const parseHorizontaleLine = function(str) {
   return str.replace(horizontalRegExp, '\n<hr/>\n');
 };
 
+const parseCode = function(str) {
+ var codeRegExp = /`{1}(\w+)`{1}/;
+ var stra = [];
+ while ((stra = codeRegExp.exec(str)) !== null) {
+ str = str.replace(stra[0], '<pre>' + stra[1] + '</pre>');
+ }
+ return str;
+ }
+
 const markdown = {
   parse: function (str) {
     let result = parseHeadline(str);
     result = parseBold(result);
     result = parseItalic(result);
     result = parseHorizontaleLine(result);
+    result = parseCode(result);
     return result;
   }
 };
