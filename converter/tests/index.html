@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Markdown Parser Test</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        #output { border: 1px solid #ccc; padding: 20px; background: #f9f9f9; }
+        pre { background: #eee; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <h1>Markdown Tester</h1>
+    
+    <div id="output">
+        </div>
+
+    <script src="markdown.js"></script>
+
+    <script>
+        const testInput = `
+# Title Test
+This is a paragraph with **bold** and _italic_ text.
+
+* Item one
+* Item two
+
+> This is a blockquote.
+
+1. First ordered item
+2. Second ordered item
+
+Check out [Google](https://google.com).
+        `;
+
+        // Get the output div
+        const outputDiv = document.getElementById('output');
+        
+        // Use your parser and inject the result
+        outputDiv.innerHTML = markdown.parse(testInput);
+    </script>
+</body>
+</html>
